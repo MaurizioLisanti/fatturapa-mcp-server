@@ -338,6 +338,11 @@ compliance — poter mostrare *come* un sistema è stato costruito conta quanto
 mostrare che funziona. La metodologia è documentata separatamente in
 [agentic-dev-pipeline](https://github.com/MaurizioLisanti/agentic-dev-pipeline).
 
+## Stato del progetto
+**Beta.** Testato con fatture FatturaPA sintetiche verificate contro lo schema
+ufficiale; non ancora usato in produzione. Vedi [Limiti noti](#limiti-noti-v032).
+Parte di un ecosistema più ampio: fatturapa-mcp-server → sdi-ops-monitor
+
 ### Setup per lo sviluppo
 
 ```bash
