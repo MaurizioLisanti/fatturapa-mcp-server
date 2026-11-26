@@ -122,7 +122,7 @@ fail-closed file access, XXE protection, VIES degradation when the service is do
 | Wave | Tools / Features | Release |
 |------|-----------------|---------|
 | Wave 1 | `validate_invoice`, `extract_invoice_data`, `lookup_sdi_error`, `check_piva`, `verify_piva_vies` | v0.1.0 |
-| Wave 2 | PyPI publication, CI/CD, security audit, full coverage | v0.1.0 |
+| Wave 2 | PyPI publication, CI/CD, security audit, coverage gate | v0.1.0 |
 | Wave 3 | Context propagation, structured logging, progress reporting, roots-based secure file access | v0.1.x |
 | Wave 4 | `find_invoice_anomalies`, `generate_invoice_report` | v0.2.0 |
 
@@ -187,15 +187,15 @@ tools interactively from a local web UI — useful during development:
 
 ```bash
 npx @modelcontextprotocol/inspector uvx fatturapa-mcp-server
-# Open http://localhost:5173 in your browser
+# Open the URL printed in the terminal (usually http://localhost:6274)
 ```
 
 ### Related projects
 
-- **[sdi-ops-monitor](https://github.com/MaurizioLisanti/sdi-ops-monitor)** — AWS-based
-  pipeline that receives, stores and routes FatturaPA files from/to SDI.
-  Use together with this MCP server to give Claude end-to-end visibility into
-  your Italian e-invoicing operations.
+- **[sdi-ops-monitor](https://github.com/MaurizioLisanti/sdi-ops-monitor)** — real-time
+  monitoring dashboard for SDI/FatturaPA flows, with AI-assisted diagnostics
+  (portfolio project, not currently deployed). Together with this MCP server it
+  shows how Claude can be given visibility into Italian e-invoicing operations.
 
 - **[agentic-dev-pipeline](https://github.com/MaurizioLisanti/agentic-dev-pipeline)** —
   The governed multi-agent development pipeline this project was built with.
@@ -307,7 +307,7 @@ ai file fail-closed, protezione XXE, gestione di VIES quando il servizio non ris
 | Wave | Tool / Funzionalità | Release |
 |------|---------------------|---------|
 | Wave 1 | `validate_invoice`, `extract_invoice_data`, `lookup_sdi_error`, `check_piva`, `verify_piva_vies` | v0.1.0 |
-| Wave 2 | Pubblicazione PyPI, CI/CD, security audit, coverage completa | v0.1.0 |
+| Wave 2 | Pubblicazione PyPI, CI/CD, security audit, soglia di coverage all'80% | v0.1.0 |
 | Wave 3 | Propagazione contesto, logging strutturato, progress reporting, accesso file sicuro via roots | v0.1.x |
 | Wave 4 | `find_invoice_anomalies`, `generate_invoice_report` | v0.2.0 |
 
@@ -321,26 +321,22 @@ ai file fail-closed, protezione XXE, gestione di VIES quando il servizio non ris
 - Pubblicato su PyPI — installabile ovunque con una riga
 - Bilingue IT/EN — pensato per mercato italiano e internazionale
 
-### Tracciabilita by design
+### Tracciabilità by design
 
-Ogni funzionalita di questo repository e stata costruita con una pipeline
+Ogni funzionalità di questo repository è stata costruita con una pipeline
 multi-agente governata — planner, executor e reviewer come ruoli distinti,
-ciascuno con autorita dichiarata e quality gate obbligatori tra una fase e
+ciascuno con autorità dichiarata e quality gate obbligatori tra una fase e
 l'altra.
 
-La cartella `coord/` e la pista di controllo. Un handoff per task, con i file
+La cartella `coord/` è la pista di controllo. Un handoff per task, con i file
 modificati e il motivo, i comandi eseguiti con esito PASS/FAIL, le assunzioni
 fatte e come sono state verificate, i rischi lasciati aperti. Quindici handoff
 coprono le quattro wave di sviluppo elencate sopra.
 
 Nel lavoro su ambiti regolati — fatturazione elettronica, dati fiscali,
-compliance — poter mostrare *come* un sistema e stato costruito conta quanto
-mostrare che funziona. La metodologia e documentata separatamente in
+compliance — poter mostrare *come* un sistema è stato costruito conta quanto
+mostrare che funziona. La metodologia è documentata separatamente in
 [agentic-dev-pipeline](https://github.com/MaurizioLisanti/agentic-dev-pipeline).
-## Stato del progetto
-**Beta.** Testato con fatture FatturaPA sintetiche verificate contro lo schema
-ufficiale; non ancora usato in produzione. Vedi [Limiti noti](#limiti-noti-v032).
-Parte di un ecosistema più ampio: fatturapa-mcp-server → sdi-ops-monitor
 
 ### Setup per lo sviluppo
 
@@ -372,15 +368,15 @@ invocare gli strumenti in modo interattivo da una web UI locale — utile durant
 
 ```bash
 npx @modelcontextprotocol/inspector uvx fatturapa-mcp-server
-# Aprire http://localhost:5173 nel browser
+# Aprire l'indirizzo stampato nel terminale (di solito http://localhost:6274)
 ```
 
 ### Progetti correlati
 
-- **[sdi-ops-monitor](https://github.com/MaurizioLisanti/sdi-ops-monitor)** — Pipeline AWS
-  per ricevere, archiviare e instradare i file FatturaPA da/verso il SDI.
-  Da usare insieme a questo server MCP per dare a Claude visibilità end-to-end
-  sulle operazioni di fatturazione elettronica italiana.
+- **[sdi-ops-monitor](https://github.com/MaurizioLisanti/sdi-ops-monitor)** — cruscotto
+  di monitoraggio in tempo reale dei flussi SDI/FatturaPA, con diagnostica assistita
+  dall'AI (progetto da portfolio, non in esercizio). Insieme a questo server MCP
+  mostra come dare a Claude visibilità sulle operazioni di fatturazione elettronica.
 
 - **[agentic-dev-pipeline](https://github.com/MaurizioLisanti/agentic-dev-pipeline)** —
   La pipeline di sviluppo multi-agente governata con cui questo progetto è stato
