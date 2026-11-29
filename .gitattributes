@@ -1,0 +1,4 @@
+# Official FatturaPA schemas are kept byte-for-byte as published by the
+# Agenzia delle Entrate (CRLF line endings included): no line-ending conversion,
+# so the SHA-256 recorded in src/fatturapa_mcp/schemas/SOURCES.md always matches.
+src/fatturapa_mcp/schemas/*.xsd -text
