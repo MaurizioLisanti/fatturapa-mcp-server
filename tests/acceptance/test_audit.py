@@ -201,7 +201,6 @@ async def test_e01_declared_latin1_encoding_is_respected() -> None:
 # ---------------------------------------------------------------------------
 # generate_invoice_report — difetti n. 2, 3, 4
 # ---------------------------------------------------------------------------
-@_defect(2, "nota di credito TD04 sommata invece che sottratta")
 async def test_r01_credit_note_is_subtracted() -> None:
     credit_note = _invoice(
         bodies=[

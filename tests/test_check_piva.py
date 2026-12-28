@@ -1,5 +1,7 @@
 """Tests for the check_piva tool."""
 
+import pytest
+
 from fatturapa_mcp.tools.check_piva import check_piva
 from tests.conftest import MockCtx
 
@@ -43,13 +45,18 @@ class TestCheckPiva:
         assert result["reason"] is not None
         assert "3" in result["reason"]  # expected digit is 3
 
-    async def test_all_zeros_passes_checksum(self) -> None:
-        # Mathematically valid: all zeros make the checksum sum to 0 mod 10.
-        # Pure checksum validation does not reject semantically invalid P.IVA.
+    async def test_all_zeros_is_rejected(self) -> None:
+        """All zeros satisfies the checksum but is never assigned to anyone."""
         result = await check_piva("00000000000")
-        assert result["valid"] is True
+        assert result["valid"] is False
+        assert "zeri" in (result["reason"] or "")
 
-    # ── Format errors ───────────────────────────────────────────────────────
+    @pytest.mark.parametrize("digit", ["\u00b2", "\u0661", "\uff11"])
+    async def test_non_ascii_digits_are_rejected(self, digit: str) -> None:
+        """Superscript, Arabic and full-width digits are not valid in a P.IVA."""
+        result = await check_piva(digit * 11)
+        assert result["valid"] is False
+        assert "solo cifre" in (result["reason"] or "")
 
     async def test_too_short_returns_false(self) -> None:
         result = await check_piva("123")

@@ -119,6 +119,11 @@
         "status": "NEEDS_REVIEW",
         "handoff": "coord/HANDOFF_official_xsd_validation.md",
         "last_updated": "2026-12-28T10:30:00+01:00"
+      },
+      "TASK_credit_notes_and_piva": {
+        "status": "NEEDS_REVIEW",
+        "handoff": "coord/HANDOFF_credit_notes_and_piva.md",
+        "last_updated": "2026-12-28T12:05:00+01:00"
       }
     }
   }

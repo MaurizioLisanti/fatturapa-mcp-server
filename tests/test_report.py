@@ -183,6 +183,31 @@ class TestGenerateInvoiceReportCounts:
         assert result["errors"]
 
 
+class TestGenerateInvoiceReportCreditNotes:
+    """Verify that credit notes (TD04) reduce every total."""
+
+    @pytest.mark.parametrize("sign", ["", "-"])
+    async def test_credit_note_is_subtracted_everywhere(self, sign: str) -> None:
+        """Amounts are subtracted whether the issuer wrote them positive or negative."""
+        credit_note = _make_xml(
+            total=f"{sign}122.00",
+            imponibile=f"{sign}100.00",
+            imposta=f"{sign}22.00",
+            numero="NC/001",
+        ).replace("TD01", "TD04")
+        result = await generate_invoice_report([_XML_B, credit_note])
+        assert result["total_invoices"] == 2
+        assert result["total_amount"] == pytest.approx(122.0)
+        assert result["total_vat"] == pytest.approx(22.0)
+        assert result["suppliers"][0]["total_amount"] == pytest.approx(122.0)
+        assert result["customers"][0]["total_amount"] == pytest.approx(122.0)
+
+    async def test_credit_note_alone_is_negative(self) -> None:
+        """A batch with only a credit note has a negative total."""
+        result = await generate_invoice_report([_XML_A.replace("TD01", "TD04")])
+        assert result["total_amount"] == pytest.approx(-122.0)
+
+
 class TestGenerateInvoiceReportParties:
     """Verify supplier and customer aggregation."""
 
