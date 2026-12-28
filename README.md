@@ -28,7 +28,7 @@ invoices, multi-invoice reporting, Italian and EU
 VAT verification via VIES, XML schema validation
 and offline SDI error lookup.
 
-> **Status: beta.** See [Known limitations](#known-limitations-v040) before
+> **Status: beta.** See [Known limitations](#known-limitations-v041) before
 > relying on validation results.
 ## Who is it for
 Python developers and AI teams working
@@ -95,7 +95,7 @@ by an AI agent reading untrusted documents.
 
 After restarting Claude Desktop you will see seven new tools in the tool panel.
 
-### Known limitations (v0.4.0)
+### Known limitations (v0.4.1)
 
 An audit against the official AdE schema (FatturaPA v1.2.3) with synthetic invoices
 found the following. They are being fixed in the next releases; until then:
@@ -109,9 +109,7 @@ found the following. They are being fixed in the next releases; until then:
   one is fully analysed.
 - **Encoding**: files read through `file_path` must be UTF-8.
 - **`.p7m`** signed files are not supported yet: extract the XML first.
-- **Report**: totals across different currencies are summed. In v0.4.0 credit notes
-  (TD04) are added instead of subtracted; fixed in the source code, it will reach
-  PyPI with the next release.
+- **Report**: totals across different currencies are summed.
 - Amounts are returned as floats.
 
 What *is* solid today: coherence checks (totals, VAT, P.IVA checksum, dates),
@@ -127,12 +125,12 @@ fail-closed file access, XXE protection, VIES degradation when the service is do
 | Wave 4 | `find_invoice_anomalies`, `generate_invoice_report` | v0.2.0 |
 | Wave 5 | Validation against the official AdE schemas 1.2.3 and 1.2.4 | v0.4.0 |
 
-**v0.4.0 stats:** 7 tools · 209 tests · 95% coverage, including server startup
+**v0.4.1 stats:** 7 tools · 216 tests · 95% coverage, including server startup
 
 ## What it demonstrates
 - MCP server with strict mypy typing, tested on Python 3.11, 3.12 and 3.13
 - Automated security audit — bandit + pip-audit
-- Guaranteed 80% minimum coverage (currently 95% across 209 tests)
+- Guaranteed 80% minimum coverage (currently 95% across 216 tests)
 - Fail-closed file-system access: reads are refused unless explicitly configured
 - Published on PyPI — installable anywhere in one line
 - Bilingual IT/EN — built for Italian and international market
@@ -155,7 +153,7 @@ methodology is documented separately in
 
 ## Project status
 **Beta.** Tested with synthetic FatturaPA documents checked against the official
-schema; not yet used in production. See [Known limitations](#known-limitations-v040).
+schema; not yet used in production. See [Known limitations](#known-limitations-v041).
 Part of a broader ecosystem: fatturapa-mcp-server → sdi-ops-monitor
 
 ### Development setup
@@ -223,7 +221,7 @@ fatture ricevute, report multi-fattura, verifica
 P.IVA italiana ed europea via VIES, validazione
 dell'XML con schema e lookup errori SDI offline.
 
-> **Stato: beta.** Leggere i [Limiti noti](#limiti-noti-v040) prima di fare
+> **Stato: beta.** Leggere i [Limiti noti](#limiti-noti-v041) prima di fare
 > affidamento sui risultati della validazione.
 ## Per chi è
 Developer Python e team AI che lavorano
@@ -289,7 +287,7 @@ scelta voluta: il server è pilotato da un agente AI che legge documenti non fid
 
 Dopo il riavvio di Claude Desktop, i sette strumenti compariranno nel pannello degli strumenti.
 
-### Limiti noti (v0.4.0)
+### Limiti noti (v0.4.1)
 
 Un audit contro lo schema ufficiale AdE (FatturaPA v1.2.3) con fatture sintetiche ha
 evidenziato i punti seguenti, in correzione nelle prossime release:
@@ -302,9 +300,7 @@ evidenziato i punti seguenti, in correzione nelle prossime release:
 - **Lotti**: se un file contiene più fatture, solo la prima viene analizzata del tutto.
 - **Encoding**: i file letti con `file_path` devono essere in UTF-8.
 - **`.p7m`**: i file firmati non sono ancora supportati; estrarre prima l'XML.
-- **Report**: i totali in valute diverse vengono sommati. Nella v0.4.0 le note di
-  credito (TD04) vengono sommate invece che sottratte; è già corretto nel codice
-  sorgente e arriverà su PyPI con la prossima release.
+- **Report**: i totali in valute diverse vengono sommati.
 - Gli importi sono restituiti come float.
 
 Già solido oggi: controlli di coerenza (totali, IVA, checksum P.IVA, date), accesso
@@ -319,12 +315,12 @@ ai file fail-closed, protezione XXE, gestione di VIES quando il servizio non ris
 | Wave 4 | `find_invoice_anomalies`, `generate_invoice_report` | v0.2.0 |
 | Wave 5 | Validazione con gli schemi ufficiali AdE 1.2.3 e 1.2.4 | v0.4.0 |
 
-**Statistiche v0.4.0:** 7 tool · 209 test · 95% di coverage, avvio del server incluso
+**Statistiche v0.4.1:** 7 tool · 216 test · 95% di coverage, avvio del server incluso
 
 ## Cosa dimostra tecnicamente
 - MCP server con strict typing mypy, testato su Python 3.11, 3.12 e 3.13
 - Security audit automatico — bandit + pip-audit
-- Coverage minima garantita all'80% (attualmente 95% su 209 test)
+- Coverage minima garantita all'80% (attualmente 95% su 216 test)
 - Accesso al filesystem fail-closed: le letture sono negate salvo configurazione esplicita
 - Pubblicato su PyPI — installabile ovunque con una riga
 - Bilingue IT/EN — pensato per mercato italiano e internazionale
@@ -348,7 +344,7 @@ mostrare che funziona. La metodologia è documentata separatamente in
 
 ## Stato del progetto
 **Beta.** Testato con fatture FatturaPA sintetiche verificate contro lo schema
-ufficiale; non ancora usato in produzione. Vedi [Limiti noti](#limiti-noti-v040).
+ufficiale; non ancora usato in produzione. Vedi [Limiti noti](#limiti-noti-v041).
 Parte di un ecosistema più ampio: fatturapa-mcp-server → sdi-ops-monitor
 
 ### Setup per lo sviluppo

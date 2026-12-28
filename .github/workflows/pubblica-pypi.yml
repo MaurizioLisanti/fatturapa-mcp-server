@@ -1,4 +1,5 @@
-# Pubblica su PyPI la versione scritta in pyproject.toml.
+# Pubblica su PyPI la versione scritta in pyproject.toml, poi aggiorna il
+# registro MCP con server.json.
 # Parte solo a mano: scheda Actions, "Pubblica su PyPI", "Run workflow".
 # L'ambiente "pypi" chiede l'approvazione del maintainer prima di pubblicare.
 # Nessuna password: PyPI riconosce questo workflow (Trusted Publishing) e
@@ -27,6 +28,16 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
+
+      - name: Controlla che server.json indichi la stessa versione
+        run: |
+          python - <<'PY'
+          import json, tomllib
+          versione = tomllib.load(open("pyproject.toml", "rb"))["project"]["version"]
+          server = json.load(open("server.json"))
+          trovate = {server["version"], *(p["version"] for p in server["packages"])}
+          assert trovate == {versione}, f"pyproject {versione}, server.json {trovate}"
+          PY
 
       - name: Costruisci il pacchetto
         run: |
@@ -61,3 +72,40 @@ jobs:
           path: dist/
 
       - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+
+  registro:
+    needs: pubblica
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # il registro MCP riconosce il repository, senza password
+    env:
+      VERSIONE_TOOL: v1.8.46
+      SHA256_TOOL: 545bee2f878d50c13eab426768d32d19c758e16be71a66a16ff26f5cc04c7508
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Scarica mcp-publisher e controlla l'impronta
+        run: |
+          curl -fsSL -o mcp.tar.gz "https://github.com/modelcontextprotocol/registry/releases/download/${VERSIONE_TOOL}/mcp-publisher_linux_amd64.tar.gz"
+          echo "${SHA256_TOOL}  mcp.tar.gz" | sha256sum --check
+          tar -xzf mcp.tar.gz mcp-publisher
+
+      # Il registro controlla che la versione esista su PyPI, che può metterci
+      # qualche minuto a mostrarla.
+      - name: Aspetta che PyPI mostri la nuova versione
+        run: |
+          V=$(jq -r .version server.json)
+          for _ in $(seq 20); do
+            curl -fsS -o /dev/null "https://pypi.org/pypi/fatturapa-mcp-server/$V/json" && exit 0
+            sleep 30
+          done
+          echo "PyPI non mostra ancora la versione $V" && exit 1
+
+      - name: Aggiorna il registro MCP
+        run: |
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish
