@@ -147,32 +147,26 @@ async def test_v01_valid_invoice_is_valid() -> None:
         pytest.param(
             _invoice(bodies=[_body(tipo="TD99")]),
             id="V02-tipo-documento-TD99",
-            marks=_defect(1, "TipoDocumento inesistente accettato"),
         ),
         pytest.param(
             _invoice(bodies=[_body(divisa="EURO")]),
             id="V03-divisa-EURO",
-            marks=_defect(1, "Divisa non ISO 4217 accettata"),
         ),
         pytest.param(
             _without(_invoice(), "DatiTrasmissione"),
             id="V04-senza-DatiTrasmissione",
-            marks=_defect(1, "blocco obbligatorio mancante accettato"),
         ),
         pytest.param(
             _without(_invoice(), "CedentePrestatore"),
             id="V05-senza-CedentePrestatore",
-            marks=_defect(1, "blocco obbligatorio mancante accettato"),
         ),
         pytest.param(
             _invoice(bodies=[_body(data="2026-13-45")]),
             id="V06-data-impossibile",
-            marks=_defect(1, "data impossibile accettata"),
         ),
         pytest.param(
             _invoice(bodies=[_body(totale="abc")]),
             id="V07-importo-non-numerico",
-            marks=_defect(1, "importo non numerico accettato"),
         ),
         pytest.param(_invoice()[:-30], id="V08-xml-malformato"),
     ],
@@ -198,7 +192,6 @@ async def test_s01_code_00001_is_invalid_file_name() -> None:
 # ---------------------------------------------------------------------------
 # extract_invoice_data — difetto n. 5: codifica dichiarata ignorata
 # ---------------------------------------------------------------------------
-@_defect(5, "XML ISO-8859-1 decodificato come UTF-8")
 async def test_e01_declared_latin1_encoding_is_respected() -> None:
     xml = _invoice(header=_header("Società Ùno Srl"), encoding="ISO-8859-1")
     result = await extract_invoice_data(xml)

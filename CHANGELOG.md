@@ -6,6 +6,31 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- **`validate_invoice` now validates against the official AdE schemas.** Until
+  now it used structural stubs and reported invoices with an unknown document
+  type, an invalid currency or missing mandatory blocks as valid.
+- A non-UTF-8 encoding declared in `xml_content` no longer garbles accents, in
+  validation, extraction, anomaly detection and reports.
+
+### Added
+- `reference_date` parameter: selects the schema in force on that day, 1.2.3
+  until 2027-01-10 and 1.2.4 from 2027-01-11. Defaults to today.
+- `schema_version` in the result: the official schema that was used.
+
+### Changed
+- Invoices that used to pass may now be rejected, with the reason in `errors`.
+- Schema errors have the form `line N: message` and are limited to the first 50.
+- Documents containing entity references are rejected.
+
+### Removed
+- The `v1.3` namespace, which AdE never published, is no longer accepted, and
+  the stub schemas are gone.
+
+---
+
 ## [0.3.2] — 2026-10-01
 
 ### Fixed

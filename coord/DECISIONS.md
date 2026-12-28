@@ -51,6 +51,9 @@ and decide whether to treat unavailability as valid or invalid.
 
 ## ADR-005: XSD files not bundled — downloaded by operator
 
+**Superseded (2026-12-28)**: the official files are bundled unmodified, so that
+validation works offline right after installation. See `schemas/SOURCES.md`.
+
 **Decision**: XSD files are not committed to the repository.
 
 **Rationale**: AdE updates schemas independently of software releases.

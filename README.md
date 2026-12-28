@@ -25,7 +25,7 @@ hidden bugs and no standardization.
 Seven AI tools installable in one line —
 document parsing, anomaly detection on received
 invoices, multi-invoice reporting, Italian and EU
-VAT verification via VIES, structural XML checks
+VAT verification via VIES, XML schema validation
 and offline SDI error lookup.
 
 > **Status: beta.** See [Known limitations](#known-limitations-v032) before
@@ -46,7 +46,7 @@ AI assistants seven ready-to-use tools for working with Italian electronic invoi
 
 | Tool | Input | What it does |
 |------|-------|--------------|
-| `validate_invoice` | `xml_content` | Checks that the XML is well-formed and has the FatturaPA root structure. ⚠️ **Not yet a full schema validation** — see Known limitations |
+| `validate_invoice` | `xml_content` | Validates the XML against the official AdE schema in force (1.2.3, or 1.2.4 from 2027-01-11). ⚠️ In v0.3.2 on PyPI the check is still structural only — see Known limitations |
 | `extract_invoice_data` | `xml_content` | Extracts supplier, customer, amounts, line items and metadata from a valid FatturaPA document |
 | `lookup_sdi_error` | `error_code` | Returns description, category and resolution hint for SDI error codes (offline). ⚠️ The table is being realigned with the official list — see Known limitations |
 | `check_piva` | `piva` | Validates an Italian P.IVA (VAT number) using the official MEF checksum algorithm — no network call |
@@ -100,15 +100,20 @@ After restarting Claude Desktop you will see seven new tools in the tool panel.
 An audit against the official AdE schema (FatturaPA v1.2.3) with synthetic invoices
 found the following. They are being fixed in the next releases; until then:
 
-- **`validate_invoice` is structural only.** The bundled XSD files are stubs: an
-  invoice with an unknown document type (`TD99`), an invalid currency (`EURO`) or
-  missing mandatory blocks is reported as `valid: true`. Do not use it as a
-  substitute for SDI validation.
+- **`validate_invoice` is structural only in v0.3.2.** An invoice with an unknown
+  document type (`TD99`), an invalid currency (`EURO`) or missing mandatory blocks
+  is reported as `valid: true`. Fixed in the source code, which validates against
+  the official schemas; it will reach PyPI with the next release.
+- **A valid schema is not SDI acceptance.** The SDI also runs checks no schema can
+  express (duplicates, VAT numbers, totals). Simplified invoices (`FSM10`) are not
+  supported.
 - **`lookup_sdi_error`**: several codes have descriptions that differ from the
   official list (e.g. `00001` is "invalid file name"), and some codes are missing.
 - **Batches (lots)**: when a file contains more than one invoice, only the first
   one is fully analysed.
 - **Encoding**: XML declared as ISO-8859-1 / windows-1252 may be decoded incorrectly.
+  Fixed in the source code for `xml_content`; files read through `file_path` must
+  still be UTF-8.
 - **`.p7m`** signed files are not supported yet: extract the XML first.
 - **Report**: credit notes (TD04) are added instead of subtracted; totals across
   different currencies are summed.
@@ -214,8 +219,8 @@ bug nascosti e nessuna standardizzazione.
 Sette tool AI installabili in una riga —
 parsing del documento, rilevamento anomalie sulle
 fatture ricevute, report multi-fattura, verifica
-P.IVA italiana ed europea via VIES, controlli
-strutturali dell'XML e lookup errori SDI offline.
+P.IVA italiana ed europea via VIES, validazione
+dell'XML con schema e lookup errori SDI offline.
 
 > **Stato: beta.** Leggere i [Limiti noti](#limiti-noti-v032) prima di fare
 > affidamento sui risultati della validazione.
@@ -234,7 +239,7 @@ fatture elettroniche italiane (FatturaPA) e il Sistema di Interscambio (SDI).
 
 | Strumento | Input | Cosa fa |
 |-----------|-------|---------|
-| `validate_invoice` | `xml_content` | Controlla che l'XML sia ben formato e abbia la struttura radice FatturaPA. ⚠️ **Non è ancora una validazione completa contro lo schema** — vedi Limiti noti |
+| `validate_invoice` | `xml_content` | Valida l'XML contro lo schema ufficiale AdE in vigore (1.2.3, oppure 1.2.4 dall'11 gennaio 2027). ⚠️ Nella v0.3.2 su PyPI il controllo è ancora solo strutturale — vedi Limiti noti |
 | `extract_invoice_data` | `xml_content` | Estrae fornitore, cliente, importi, righe dettaglio e metadati da un documento FatturaPA valido |
 | `lookup_sdi_error` | `error_code` | Restituisce descrizione, categoria e suggerimento di risoluzione per i codici errore SDI (offline). ⚠️ La tabella è in fase di riallineamento con l'elenco ufficiale — vedi Limiti noti |
 | `check_piva` | `piva` | Valida una P.IVA italiana tramite l'algoritmo di checksum ufficiale MEF — nessuna chiamata di rete |
@@ -288,13 +293,19 @@ Dopo il riavvio di Claude Desktop, i sette strumenti compariranno nel pannello d
 Un audit contro lo schema ufficiale AdE (FatturaPA v1.2.3) con fatture sintetiche ha
 evidenziato i punti seguenti, in correzione nelle prossime release:
 
-- **`validate_invoice` è solo strutturale.** Gli XSD inclusi sono stub: una fattura
-  con tipo documento inesistente (`TD99`), divisa non valida (`EURO`) o blocchi
-  obbligatori mancanti risulta `valid: true`. Non sostituisce la validazione dello SDI.
+- **`validate_invoice` è solo strutturale nella v0.3.2.** Una fattura con tipo
+  documento inesistente (`TD99`), divisa non valida (`EURO`) o blocchi obbligatori
+  mancanti risulta `valid: true`. È già corretto nel codice sorgente, che valida
+  contro gli schemi ufficiali; arriverà su PyPI con la prossima release.
+- **Rispettare lo schema non equivale all'accettazione dello SDI**, che esegue anche
+  controlli non esprimibili in uno schema (duplicati, partite IVA, totali). Le
+  fatture semplificate (`FSM10`) non sono supportate.
 - **`lookup_sdi_error`**: alcune descrizioni non corrispondono all'elenco ufficiale
   (es. `00001` è "nome file non valido") e alcuni codici mancano.
 - **Lotti**: se un file contiene più fatture, solo la prima viene analizzata del tutto.
-- **Encoding**: XML dichiarati ISO-8859-1 / windows-1252 possono essere decodificati male.
+- **Encoding**: XML dichiarati ISO-8859-1 / windows-1252 possono essere decodificati
+  male. Corretto nel codice sorgente per `xml_content`; i file letti con `file_path`
+  devono ancora essere in UTF-8.
 - **`.p7m`**: i file firmati non sono ancora supportati; estrarre prima l'XML.
 - **Report**: le note di credito (TD04) vengono sommate invece che sottratte; totali
   in valute diverse vengono sommati.
