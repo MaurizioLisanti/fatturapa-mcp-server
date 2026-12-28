@@ -52,7 +52,8 @@ ignore = ["S101"]
 
 [tool.mypy]
 strict = true
-python_version = "3.11"
+# No python_version: CI type-checks on each supported version, and pinning 3.11
+# breaks on dependency stubs that already use newer syntax (rpds-py 2026.12.2).
 files = ["src"]
 
 [tool.pytest.ini_options]
