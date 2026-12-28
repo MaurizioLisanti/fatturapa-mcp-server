@@ -19,6 +19,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 - `reference_date` parameter: selects the schema in force on that day, 1.2.3
   until 2027-01-10 and 1.2.4 from 2027-01-11. Defaults to today.
 - `schema_version` in the result: the official schema that was used.
+- Releases are published from GitHub Actions with a PyPI provenance attestation.
 
 ### Changed
 - Invoices that used to pass may now be rejected, with the reason in `errors`.

@@ -1,0 +1,63 @@
+# Pubblica su PyPI la versione scritta in pyproject.toml.
+# Parte solo a mano: scheda Actions, "Pubblica su PyPI", "Run workflow".
+# L'ambiente "pypi" chiede l'approvazione del maintainer prima di pubblicare.
+# Nessuna password: PyPI riconosce questo workflow (Trusted Publishing) e
+# aggiunge al pacchetto l'attestazione di provenienza.
+name: Pubblica su PyPI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pubblica-pypi
+
+jobs:
+  prepara:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: Costruisci il pacchetto
+        run: |
+          python -m pip install build
+          python -m build
+
+      # Si prova il file che verrà pubblicato, non il codice del repository.
+      - name: Installa il pacchetto e controlla le risposte
+        run: |
+          python -m pip install dist/*.whl
+          python verifica/verifica_pypi.py
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
+
+  pubblica:
+    needs: prepara
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: pypi
+      url: https://pypi.org/project/fatturapa-mcp-server/
+    permissions:
+      id-token: write # serve a PyPI per riconoscere questo workflow
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
