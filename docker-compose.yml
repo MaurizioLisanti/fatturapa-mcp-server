@@ -10,10 +10,6 @@ services:
     # MCP stdio transport: keep stdin/stdout open for the MCP client
     stdin_open: true
     tty: true
-    # Mount real XSD schemas (see src/fatturapa_mcp/schemas/README.md for download).
-    # Comment out if you want to use the stub schemas bundled in the image.
-    volumes:
-      - ./src/fatturapa_mcp/schemas:/venv/lib/python3.11/site-packages/fatturapa_mcp/schemas:ro
     restart: "no"
 
   test:

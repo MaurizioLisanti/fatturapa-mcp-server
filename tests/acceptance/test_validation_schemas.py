@@ -29,11 +29,6 @@ from tests.acceptance.test_audit import _body, _invoice
 SWITCH_DATE = date(2027, 1, 11)
 BEFORE_SWITCH = date(2027, 1, 10)
 
-_task1 = pytest.mark.xfail(
-    strict=True,
-    reason="Task 1 (wave 5): validazione con gli schemi ufficiali non ancora attiva",
-)
-
 
 def _with_regime(regime: str) -> str:
     return _invoice().replace("<RegimeFiscale>RF01", f"<RegimeFiscale>{regime}")
@@ -58,34 +53,29 @@ def _pa_invoice() -> str:
 # ---------------------------------------------------------------------------
 # Scelta dello schema in base alla data
 # ---------------------------------------------------------------------------
-@_task1
 async def test_schema_123_is_used_until_10_january_2027() -> None:
     result = await validate_invoice(_invoice(), reference_date=BEFORE_SWITCH)
     assert result["valid"] is True
     assert result["schema_version"] == "1.2.3"
 
 
-@_task1
 async def test_schema_124_is_used_from_11_january_2027() -> None:
     result = await validate_invoice(_invoice(), reference_date=SWITCH_DATE)
     assert result["valid"] is True
     assert result["schema_version"] == "1.2.4"
 
 
-@_task1
 async def test_default_reference_date_is_today() -> None:
     expected = "1.2.4" if date.today() >= SWITCH_DATE else "1.2.3"
     result = await validate_invoice(_invoice())
     assert result["schema_version"] == expected
 
 
-@_task1
 async def test_regime_rf21_is_rejected_before_the_switch() -> None:
     result = await validate_invoice(_with_regime("RF21"), reference_date=BEFORE_SWITCH)
     assert result["valid"] is False
 
 
-@_task1
 async def test_regime_rf21_is_accepted_from_the_switch() -> None:
     result = await validate_invoice(_with_regime("RF21"), reference_date=SWITCH_DATE)
     assert result["valid"] is True
@@ -94,7 +84,6 @@ async def test_regime_rf21_is_accepted_from_the_switch() -> None:
 # ---------------------------------------------------------------------------
 # Contenuto dei risultati
 # ---------------------------------------------------------------------------
-@_task1
 async def test_errors_name_the_wrong_field() -> None:
     xml = _invoice(bodies=[_body(tipo="TD99")])
     result = await validate_invoice(xml, reference_date=BEFORE_SWITCH)
@@ -102,13 +91,11 @@ async def test_errors_name_the_wrong_field() -> None:
     assert any("TipoDocumento" in error for error in result["errors"])
 
 
-@_task1
 async def test_invoice_to_public_administration_is_valid() -> None:
     result = await validate_invoice(_pa_invoice(), reference_date=BEFORE_SWITCH)
     assert result["valid"] is True
 
 
-@_task1
 async def test_nonexistent_v13_namespace_is_rejected() -> None:
     xml = _invoice().replace("/fatture/v1.2", "/fatture/v1.3")
     result = await validate_invoice(xml, reference_date=BEFORE_SWITCH)

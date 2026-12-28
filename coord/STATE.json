@@ -111,5 +111,15 @@
         "last_updated": "2026-05-20T17:47:00+02:00"
       }
     }
+  },
+  "wave_5": {
+    "status": "IN_PROGRESS",
+    "tasks": {
+      "TASK_official_xsd_validation": {
+        "status": "NEEDS_REVIEW",
+        "handoff": "coord/HANDOFF_official_xsd_validation.md",
+        "last_updated": "2026-12-28T10:30:00+01:00"
+      }
+    }
   }
 }

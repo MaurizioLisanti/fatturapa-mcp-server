@@ -1,40 +1,24 @@
 # FatturaPA XSD Schemas
 
-> **⚠️ Current state (v0.3.2):** the two `.xsd` files in this directory are
-> **structural stubs**, not the official AdE schemas. They only check the root
-> element, the header/body blocks and the `versione` attribute. Full validation
-> against the official FatturaPA v1.2.3 schema is planned for the next release.
-> Note: there is no official `v1.3` namespace; all current schemas (1.2.x) use
-> `.../fatture/v1.2`.
+The official schemas published by the Agenzia delle Entrate, bundled unmodified
+and used by `validate_invoice`. Origin, validity dates and SHA-256 hashes are in
+[SOURCES.md](SOURCES.md).
 
-This directory stores the official XSD schema files published by the
-Agenzia delle Entrate (AdE) for FatturaPA validation.
+| File | Used for invoices sent |
+|------|------------------------|
+| `Schema_VFPR12_v1.2.3.xsd` | until 2027-01-10 |
+| `Schema_VFPR12_v1.2.4.xsd` | from 2027-01-11 |
+| `xmldsig-core-schema.xsd` | imported by both, resolved locally |
 
-## How to download
+Both schemas share the namespace
+`http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2` and cover FPR12
+and FPA12 invoices.
 
-1. Visit the official AdE page:
+## Adding a new official version
+
+1. Download the file from
    https://www.fatturapa.gov.it/it/norme-e-regole/documentazione-fattura-elettronica/formato-fatturapa/
-
-2. Download the XSD package for each schema version needed:
-   - **v1.2**: `Schema_del_file_xml_FatturaPA_v1.2.xsd`
-   - **v1.3**: `Schema_del_file_xml_FatturaPA_v1.3.1.xsd`
-
-3. Place the files in this directory:
-   ```
-   src/fatturapa_mcp/schemas/
-   ├── FatturaPA_v1.2.xsd
-   └── FatturaPA_v1.3.xsd
-   ```
-
-## Why XSD files are not bundled
-
-AdE updates the schemas occasionally. Bundling them would require a release
-for every schema revision. Downloading them at setup time ensures you always
-validate against the current official version.
-
-## Namespaces
-
-| Version | Namespace URI |
-|---------|--------------|
-| v1.2 | `http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.2` |
-| v1.3 | `http://ivaservizi.agenziaentrate.gov.it/docs/xsd/fatture/v1.3` |
+   and add it here unmodified.
+2. Add its source, validity dates and hash to `SOURCES.md`.
+3. Update the version table and the switch date in `tools/validate.py`, with
+   tests for the last day of the old schema and the first day of the new one.

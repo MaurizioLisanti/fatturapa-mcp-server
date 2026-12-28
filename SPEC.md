@@ -19,15 +19,21 @@ Validates a FatturaPA XML document against the official AdE XSD schemas.
 
 **Input**:
 - `xml_content` (string): Raw XML content of the FatturaPA document
+- `reference_date` (date, optional): Day the invoice is sent to the SDI; defaults
+  to today
 
 **Output**:
 - `valid` (bool): Whether the document passed XSD validation
-- `version` (string): Detected schema version (`"1.2"` or `"1.3"`)
+- `version` (string): Namespace version (`"1.2"` or `"unknown"`)
+- `schema_version` (string): Official schema used (`"1.2.3"`, `"1.2.4"` or
+  `"unknown"`)
 - `errors` (array of strings): Validation error messages; empty if valid
 
 **Notes**:
-- Schema version is auto-detected from the XML namespace
-- XSD files must be present in `src/fatturapa_mcp/schemas/`
+- The schema is chosen by `reference_date`: 1.2.3 until 2027-01-10, 1.2.4 from
+  2027-01-11
+- The official XSD files are bundled in `src/fatturapa_mcp/schemas/`
+- Validation never opens a network connection
 
 ---
 
