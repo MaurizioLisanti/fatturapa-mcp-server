@@ -190,6 +190,11 @@ npx @modelcontextprotocol/inspector uvx fatturapa-mcp-server
 # Open the URL printed in the terminal (usually http://localhost:6274)
 ```
 
+### Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) to report a bug or propose a change, and
+[SECURITY.md](SECURITY.md) to report a vulnerability privately.
+
 ### Related projects
 
 - **[sdi-ops-monitor](https://github.com/MaurizioLisanti/sdi-ops-monitor)** — real-time
@@ -375,6 +380,11 @@ invocare gli strumenti in modo interattivo da una web UI locale — utile durant
 npx @modelcontextprotocol/inspector uvx fatturapa-mcp-server
 # Aprire l'indirizzo stampato nel terminale (di solito http://localhost:6274)
 ```
+
+### Contribuire e sicurezza
+
+[CONTRIBUTING.md](CONTRIBUTING.md) spiega come segnalare un bug o proporre una
+modifica, [SECURITY.md](SECURITY.md) come segnalare in privato una vulnerabilità.
 
 ### Progetti correlati
 
