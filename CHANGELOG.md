@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [0.4.1] — 2026-12-28
 
 ### Fixed
 - `generate_invoice_report` subtracts credit notes (TD04) from the total, the VAT

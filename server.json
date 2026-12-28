@@ -7,12 +7,12 @@
     "url": "https://github.com/MaurizioLisanti/fatturapa-mcp-server",
     "source": "github"
   },
-  "version": "0.4.0",
+  "version": "0.4.1",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "fatturapa-mcp-server",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "runtimeHint": "uvx",
       "transport": {
         "type": "stdio"
