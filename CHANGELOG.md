@@ -6,7 +6,7 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
-## [Unreleased]
+## [0.4.0] — 2026-12-28
 
 ### Fixed
 - **`validate_invoice` now validates against the official AdE schemas.** Until

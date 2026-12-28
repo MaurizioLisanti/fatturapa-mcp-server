@@ -28,7 +28,7 @@ invoices, multi-invoice reporting, Italian and EU
 VAT verification via VIES, XML schema validation
 and offline SDI error lookup.
 
-> **Status: beta.** See [Known limitations](#known-limitations-v032) before
+> **Status: beta.** See [Known limitations](#known-limitations-v040) before
 > relying on validation results.
 ## Who is it for
 Python developers and AI teams working
@@ -46,7 +46,7 @@ AI assistants seven ready-to-use tools for working with Italian electronic invoi
 
 | Tool | Input | What it does |
 |------|-------|--------------|
-| `validate_invoice` | `xml_content` | Validates the XML against the official AdE schema in force (1.2.3, or 1.2.4 from 2027-01-11). ⚠️ In v0.3.2 on PyPI the check is still structural only — see Known limitations |
+| `validate_invoice` | `xml_content` | Validates the XML against the official AdE schema in force (1.2.3, or 1.2.4 from 2027-01-11). |
 | `extract_invoice_data` | `xml_content` | Extracts supplier, customer, amounts, line items and metadata from a valid FatturaPA document |
 | `lookup_sdi_error` | `error_code` | Returns description, category and resolution hint for SDI error codes (offline). ⚠️ The table is being realigned with the official list — see Known limitations |
 | `check_piva` | `piva` | Validates an Italian P.IVA (VAT number) using the official MEF checksum algorithm — no network call |
@@ -95,15 +95,11 @@ by an AI agent reading untrusted documents.
 
 After restarting Claude Desktop you will see seven new tools in the tool panel.
 
-### Known limitations (v0.3.2)
+### Known limitations (v0.4.0)
 
 An audit against the official AdE schema (FatturaPA v1.2.3) with synthetic invoices
 found the following. They are being fixed in the next releases; until then:
 
-- **`validate_invoice` is structural only in v0.3.2.** An invoice with an unknown
-  document type (`TD99`), an invalid currency (`EURO`) or missing mandatory blocks
-  is reported as `valid: true`. Fixed in the source code, which validates against
-  the official schemas; it will reach PyPI with the next release.
 - **A valid schema is not SDI acceptance.** The SDI also runs checks no schema can
   express (duplicates, VAT numbers, totals). Simplified invoices (`FSM10`) are not
   supported.
@@ -111,9 +107,7 @@ found the following. They are being fixed in the next releases; until then:
   official list (e.g. `00001` is "invalid file name"), and some codes are missing.
 - **Batches (lots)**: when a file contains more than one invoice, only the first
   one is fully analysed.
-- **Encoding**: XML declared as ISO-8859-1 / windows-1252 may be decoded incorrectly.
-  Fixed in the source code for `xml_content`; files read through `file_path` must
-  still be UTF-8.
+- **Encoding**: files read through `file_path` must be UTF-8.
 - **`.p7m`** signed files are not supported yet: extract the XML first.
 - **Report**: credit notes (TD04) are added instead of subtracted; totals across
   different currencies are summed.
@@ -130,13 +124,14 @@ fail-closed file access, XXE protection, VIES degradation when the service is do
 | Wave 2 | PyPI publication, CI/CD, security audit, coverage gate | v0.1.0 |
 | Wave 3 | Context propagation, structured logging, progress reporting, roots-based secure file access | v0.1.x |
 | Wave 4 | `find_invoice_anomalies`, `generate_invoice_report` | v0.2.0 |
+| Wave 5 | Validation against the official AdE schemas 1.2.3 and 1.2.4 | v0.4.0 |
 
-**v0.3.2 stats:** 7 tools · 181 tests · 95% coverage, including server startup
+**v0.4.0 stats:** 7 tools · 209 tests · 95% coverage, including server startup
 
 ## What it demonstrates
 - MCP server with strict mypy typing, tested on Python 3.11, 3.12 and 3.13
 - Automated security audit — bandit + pip-audit
-- Guaranteed 80% minimum coverage (currently 95% across 181 tests)
+- Guaranteed 80% minimum coverage (currently 95% across 209 tests)
 - Fail-closed file-system access: reads are refused unless explicitly configured
 - Published on PyPI — installable anywhere in one line
 - Bilingual IT/EN — built for Italian and international market
@@ -159,7 +154,7 @@ methodology is documented separately in
 
 ## Project status
 **Beta.** Tested with synthetic FatturaPA documents checked against the official
-schema; not yet used in production. See [Known limitations](#known-limitations-v032).
+schema; not yet used in production. See [Known limitations](#known-limitations-v040).
 Part of a broader ecosystem: fatturapa-mcp-server → sdi-ops-monitor
 
 ### Development setup
@@ -227,7 +222,7 @@ fatture ricevute, report multi-fattura, verifica
 P.IVA italiana ed europea via VIES, validazione
 dell'XML con schema e lookup errori SDI offline.
 
-> **Stato: beta.** Leggere i [Limiti noti](#limiti-noti-v032) prima di fare
+> **Stato: beta.** Leggere i [Limiti noti](#limiti-noti-v040) prima di fare
 > affidamento sui risultati della validazione.
 ## Per chi è
 Developer Python e team AI che lavorano
@@ -244,7 +239,7 @@ fatture elettroniche italiane (FatturaPA) e il Sistema di Interscambio (SDI).
 
 | Strumento | Input | Cosa fa |
 |-----------|-------|---------|
-| `validate_invoice` | `xml_content` | Valida l'XML contro lo schema ufficiale AdE in vigore (1.2.3, oppure 1.2.4 dall'11 gennaio 2027). ⚠️ Nella v0.3.2 su PyPI il controllo è ancora solo strutturale — vedi Limiti noti |
+| `validate_invoice` | `xml_content` | Valida l'XML contro lo schema ufficiale AdE in vigore (1.2.3, oppure 1.2.4 dall'11 gennaio 2027). |
 | `extract_invoice_data` | `xml_content` | Estrae fornitore, cliente, importi, righe dettaglio e metadati da un documento FatturaPA valido |
 | `lookup_sdi_error` | `error_code` | Restituisce descrizione, categoria e suggerimento di risoluzione per i codici errore SDI (offline). ⚠️ La tabella è in fase di riallineamento con l'elenco ufficiale — vedi Limiti noti |
 | `check_piva` | `piva` | Valida una P.IVA italiana tramite l'algoritmo di checksum ufficiale MEF — nessuna chiamata di rete |
@@ -293,24 +288,18 @@ scelta voluta: il server è pilotato da un agente AI che legge documenti non fid
 
 Dopo il riavvio di Claude Desktop, i sette strumenti compariranno nel pannello degli strumenti.
 
-### Limiti noti (v0.3.2)
+### Limiti noti (v0.4.0)
 
 Un audit contro lo schema ufficiale AdE (FatturaPA v1.2.3) con fatture sintetiche ha
 evidenziato i punti seguenti, in correzione nelle prossime release:
 
-- **`validate_invoice` è solo strutturale nella v0.3.2.** Una fattura con tipo
-  documento inesistente (`TD99`), divisa non valida (`EURO`) o blocchi obbligatori
-  mancanti risulta `valid: true`. È già corretto nel codice sorgente, che valida
-  contro gli schemi ufficiali; arriverà su PyPI con la prossima release.
 - **Rispettare lo schema non equivale all'accettazione dello SDI**, che esegue anche
   controlli non esprimibili in uno schema (duplicati, partite IVA, totali). Le
   fatture semplificate (`FSM10`) non sono supportate.
 - **`lookup_sdi_error`**: alcune descrizioni non corrispondono all'elenco ufficiale
   (es. `00001` è "nome file non valido") e alcuni codici mancano.
 - **Lotti**: se un file contiene più fatture, solo la prima viene analizzata del tutto.
-- **Encoding**: XML dichiarati ISO-8859-1 / windows-1252 possono essere decodificati
-  male. Corretto nel codice sorgente per `xml_content`; i file letti con `file_path`
-  devono ancora essere in UTF-8.
+- **Encoding**: i file letti con `file_path` devono essere in UTF-8.
 - **`.p7m`**: i file firmati non sono ancora supportati; estrarre prima l'XML.
 - **Report**: le note di credito (TD04) vengono sommate invece che sottratte; totali
   in valute diverse vengono sommati.
@@ -326,13 +315,14 @@ ai file fail-closed, protezione XXE, gestione di VIES quando il servizio non ris
 | Wave 2 | Pubblicazione PyPI, CI/CD, security audit, soglia di coverage all'80% | v0.1.0 |
 | Wave 3 | Propagazione contesto, logging strutturato, progress reporting, accesso file sicuro via roots | v0.1.x |
 | Wave 4 | `find_invoice_anomalies`, `generate_invoice_report` | v0.2.0 |
+| Wave 5 | Validazione con gli schemi ufficiali AdE 1.2.3 e 1.2.4 | v0.4.0 |
 
-**Statistiche v0.3.2:** 7 tool · 181 test · 95% di coverage, avvio del server incluso
+**Statistiche v0.4.0:** 7 tool · 209 test · 95% di coverage, avvio del server incluso
 
 ## Cosa dimostra tecnicamente
 - MCP server con strict typing mypy, testato su Python 3.11, 3.12 e 3.13
 - Security audit automatico — bandit + pip-audit
-- Coverage minima garantita all'80% (attualmente 95% su 181 test)
+- Coverage minima garantita all'80% (attualmente 95% su 209 test)
 - Accesso al filesystem fail-closed: le letture sono negate salvo configurazione esplicita
 - Pubblicato su PyPI — installabile ovunque con una riga
 - Bilingue IT/EN — pensato per mercato italiano e internazionale
@@ -356,7 +346,7 @@ mostrare che funziona. La metodologia è documentata separatamente in
 
 ## Stato del progetto
 **Beta.** Testato con fatture FatturaPA sintetiche verificate contro lo schema
-ufficiale; non ancora usato in produzione. Vedi [Limiti noti](#limiti-noti-v032).
+ufficiale; non ancora usato in produzione. Vedi [Limiti noti](#limiti-noti-v040).
 Parte di un ecosistema più ampio: fatturapa-mcp-server → sdi-ops-monitor
 
 ### Setup per lo sviluppo
