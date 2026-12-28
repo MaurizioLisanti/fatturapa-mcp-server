@@ -56,7 +56,8 @@ async def check_piva(
     if normalised.startswith("IT"):
         normalised = normalised[2:]
 
-    if not normalised.isdigit():
+    # isdigit() alone also accepts characters such as "²", which int() rejects.
+    if not (normalised.isascii() and normalised.isdigit()):
         result = CheckPivaResult(
             valid=False, piva=normalised, reason="La P.IVA deve contenere solo cifre."
         )
@@ -68,6 +69,16 @@ async def check_piva(
             valid=False,
             piva=normalised,
             reason=f"La P.IVA deve essere di 11 cifre; fornite {len(normalised)}.",
+        )
+        await ctx_log(ctx, "check_piva.done", valid=False, elapsed_ms=elapsed_ms(start))
+        return result
+
+    # Eleven zeros satisfy the checksum but are never assigned.
+    if normalised == "0" * 11:
+        result = CheckPivaResult(
+            valid=False,
+            piva=normalised,
+            reason="La P.IVA non può essere composta da soli zeri.",
         )
         await ctx_log(ctx, "check_piva.done", valid=False, elapsed_ms=elapsed_ms(start))
         return result

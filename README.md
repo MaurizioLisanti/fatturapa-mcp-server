@@ -109,8 +109,9 @@ found the following. They are being fixed in the next releases; until then:
   one is fully analysed.
 - **Encoding**: files read through `file_path` must be UTF-8.
 - **`.p7m`** signed files are not supported yet: extract the XML first.
-- **Report**: credit notes (TD04) are added instead of subtracted; totals across
-  different currencies are summed.
+- **Report**: totals across different currencies are summed. In v0.4.0 credit notes
+  (TD04) are added instead of subtracted; fixed in the source code, it will reach
+  PyPI with the next release.
 - Amounts are returned as floats.
 
 What *is* solid today: coherence checks (totals, VAT, P.IVA checksum, dates),
@@ -301,8 +302,9 @@ evidenziato i punti seguenti, in correzione nelle prossime release:
 - **Lotti**: se un file contiene più fatture, solo la prima viene analizzata del tutto.
 - **Encoding**: i file letti con `file_path` devono essere in UTF-8.
 - **`.p7m`**: i file firmati non sono ancora supportati; estrarre prima l'XML.
-- **Report**: le note di credito (TD04) vengono sommate invece che sottratte; totali
-  in valute diverse vengono sommati.
+- **Report**: i totali in valute diverse vengono sommati. Nella v0.4.0 le note di
+  credito (TD04) vengono sommate invece che sottratte; è già corretto nel codice
+  sorgente e arriverà su PyPI con la prossima release.
 - Gli importi sono restituiti come float.
 
 Già solido oggi: controlli di coerenza (totali, IVA, checksum P.IVA, date), accesso

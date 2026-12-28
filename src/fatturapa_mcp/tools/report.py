@@ -23,6 +23,9 @@ _Ctx = Context[Any, Any, Any]
 _InvoicePair: TypeAlias = tuple[ExtractResult, FindAnomaliesResult]
 
 
+_CREDIT_NOTE = "TD04"
+
+
 class PartyEntry(TypedDict):
     """Aggregated supplier or customer entry across all invoices."""
 
@@ -79,6 +82,15 @@ def _compute_vat(extract: ExtractResult) -> float:
         if price is not None and rate is not None:
             total += price * rate / 100
     return round(total, 2)
+
+
+def _signed(amount: float, extract: ExtractResult) -> float:
+    """Return *amount* as it counts in the totals: credit notes reduce them.
+
+    Credit notes normally carry positive amounts, but some issuers write them
+    negative; both must be subtracted.
+    """
+    return -abs(amount) if extract["document_type"] == _CREDIT_NOTE else amount
 
 
 def _update_party(
@@ -142,9 +154,9 @@ def _aggregate(
     anomaly_results: list[FindAnomaliesResult] = []
     for extract, anomalies in pairs:
         raw = extract["total_amount"]
-        amount = raw if raw is not None else 0.0
+        amount = _signed(raw if raw is not None else 0.0, extract)
         total_amount += amount
-        total_vat += _compute_vat(extract)
+        total_vat += _signed(_compute_vat(extract), extract)
         if extract["currency"]:
             currency = extract["currency"]
         _update_party(
@@ -184,7 +196,8 @@ async def generate_invoice_report(
 
     Processes each invoice through extract_invoice_data and
     find_invoice_anomalies, then aggregates the results into totals,
-    supplier/customer breakdowns, and an anomaly summary.  Documents that
+    supplier/customer breakdowns, and an anomaly summary.  Credit notes (TD04)
+    are subtracted from every total.  Documents that
     cannot be parsed are counted separately in the *errors* list; they do not
     affect the monetary totals.  Never logs or persists XML content.
 

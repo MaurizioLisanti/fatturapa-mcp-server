@@ -6,6 +6,16 @@ Versioning follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [Unreleased]
+
+### Fixed
+- `generate_invoice_report` subtracts credit notes (TD04) from the total, the VAT
+  and the supplier and customer amounts. They used to be added.
+- `check_piva` rejects eleven zeros, which satisfy the checksum but are never
+  assigned, and reports non-ASCII digits instead of failing with an error.
+
+---
+
 ## [0.4.0] — 2026-12-28
 
 ### Fixed
